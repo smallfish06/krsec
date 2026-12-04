@@ -4,12 +4,6 @@ type apiEnvelope[T any] struct {
 	Result T `json:"result"`
 }
 
-type Account struct {
-	AccountNo   string `json:"accountNo"`
-	AccountSeq  int64  `json:"accountSeq"`
-	AccountType string `json:"accountType"`
-}
-
 type PriceResponse struct {
 	Symbol    string  `json:"symbol"`
 	Timestamp *string `json:"timestamp"`

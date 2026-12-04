@@ -7,12 +7,6 @@ import (
 	"strings"
 )
 
-func (c *Client) GetAccounts(ctx context.Context) ([]Account, error) {
-	var env apiEnvelope[[]Account]
-	err := c.callJSON(ctx, http.MethodGet, PathAccounts, "", nil, nil, &env)
-	return env.Result, err
-}
-
 func (c *Client) GetPrices(ctx context.Context, symbols ...string) ([]PriceResponse, error) {
 	var env apiEnvelope[[]PriceResponse]
 	err := c.callJSON(ctx, http.MethodGet, PathPrices, "", map[string]any{

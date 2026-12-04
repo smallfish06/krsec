@@ -108,13 +108,6 @@ func (c *Client) SetBaseURL(baseURL string) {
 	c.mu.Unlock()
 }
 
-// SetWebSocketURL overrides the realtime WebSocket endpoint.
-func (c *Client) SetWebSocketURL(wsURL string) {
-	c.mu.Lock()
-	c.wsURL = strings.TrimSpace(wsURL)
-	c.mu.Unlock()
-}
-
 // SetMACAddress sets the optional mac_address header required for LS corporate accounts.
 func (c *Client) SetMACAddress(macAddress string) {
 	c.mu.Lock()

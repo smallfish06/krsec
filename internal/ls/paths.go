@@ -14,14 +14,12 @@ const (
 )
 
 const (
-	PathOAuthToken      = "/oauth2/token" //nolint:gosec // G101: URL path constant, not a credential
-	PathStockMarket     = "/stock/market-data"
-	PathStockChart      = "/stock/chart"
-	PathStockAccount    = "/stock/accno"
-	PathStockOrder      = "/stock/order"
-	PathStockMisc       = "/stock/etc"
-	PathStockItemSearch = "/stock/item-search"
-	PathStockInvestInfo = "/stock/investinfo"
+	PathOAuthToken   = "/oauth2/token" //nolint:gosec // G101: URL path constant, not a credential
+	PathStockMarket  = "/stock/market-data"
+	PathStockChart   = "/stock/chart"
+	PathStockAccount = "/stock/accno"
+	PathStockOrder   = "/stock/order"
+	PathStockMisc    = "/stock/etc"
 
 	PathOverseasStockMarket = "/overseas-stock/market-data"
 	PathOverseasStockChart  = "/overseas-stock/chart"
@@ -37,13 +35,10 @@ const (
 	TRForeignIndexQuote   = "t3521"
 	TRRealtimeKOSPI       = "S3_"
 	TRRealtimeKOSDAQ      = "K3_"
-	TRRealtimeUnified     = "US3"
-	TRRealtimeNXT         = "NS3"
 
 	TROverseasStockQuote      = "g3101"
 	TROverseasStockInstrument = "g3104"
 	TROverseasStockMaster     = "g3190"
 	TROverseasStockChart      = "g3204"
 	TRRealtimeOverseasTrade   = "GSC"
-	TRRealtimeOverseasQuote   = "GSH"
 )

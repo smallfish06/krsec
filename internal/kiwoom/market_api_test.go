@@ -163,7 +163,7 @@ func TestCallDocumentedEndpoint_SectorCurrentAndDepositDetail(t *testing.T) {
 	}
 }
 
-func TestInquireOrderExecutionsByExchange_UsesExchangeBody(t *testing.T) {
+func TestInquireOrderExecutionsByRequest_UsesExchangeBody(t *testing.T) {
 	t.Parallel()
 
 	var gotAPIID string
@@ -201,8 +201,12 @@ func TestInquireOrderExecutionsByExchange_UsesExchangeBody(t *testing.T) {
 	c.SetBaseURL(ts.URL)
 	c.SetCredentials("k", "s")
 
-	if _, err := c.InquireOrderExecutionsByExchange(context.Background(), "005930", "2"); err != nil {
-		t.Fatalf("InquireOrderExecutionsByExchange error: %v", err)
+	req := kiwoomspecs.KiwoomApiDostkAcntKa10076Request{
+		StkCd:  "005930",
+		StexTp: "2",
+	}
+	if _, err := c.InquireOrderExecutionsByRequest(context.Background(), req); err != nil {
+		t.Fatalf("InquireOrderExecutionsByRequest error: %v", err)
 	}
 	if gotAPIID != "ka10076" {
 		t.Fatalf("api-id = %q, want ka10076", gotAPIID)

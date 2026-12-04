@@ -35,17 +35,6 @@ func (c *Client) InquireDailyPriceByRequest(
 	return out, nil
 }
 
-// InquireDailyPrice fetches daily candles from ka10081.
-func (c *Client) InquireDailyPrice(
-	ctx context.Context,
-	symbol, baseDate string,
-) (*kiwoomspecs.KiwoomApiDostkChartKa10081Response, error) {
-	return c.InquireDailyPriceByRequest(ctx, kiwoomspecs.KiwoomApiDostkChartKa10081Request{
-		StkCd:  symbol,
-		BaseDt: baseDate,
-	})
-}
-
 // InquireWeeklyPriceByRequest fetches weekly candles from ka10082.
 func (c *Client) InquireWeeklyPriceByRequest(
 	ctx context.Context,
@@ -70,17 +59,6 @@ func (c *Client) InquireWeeklyPriceByRequest(
 		return nil, err
 	}
 	return out, nil
-}
-
-// InquireWeeklyPrice fetches weekly candles from ka10082.
-func (c *Client) InquireWeeklyPrice(
-	ctx context.Context,
-	symbol, baseDate string,
-) (*kiwoomspecs.KiwoomApiDostkChartKa10082Response, error) {
-	return c.InquireWeeklyPriceByRequest(ctx, kiwoomspecs.KiwoomApiDostkChartKa10082Request{
-		StkCd:  symbol,
-		BaseDt: baseDate,
-	})
 }
 
 // InquireMonthlyPriceByRequest fetches monthly candles from ka10083.
@@ -109,17 +87,6 @@ func (c *Client) InquireMonthlyPriceByRequest(
 	return out, nil
 }
 
-// InquireMonthlyPrice fetches monthly candles from ka10083.
-func (c *Client) InquireMonthlyPrice(
-	ctx context.Context,
-	symbol, baseDate string,
-) (*kiwoomspecs.KiwoomApiDostkChartKa10083Response, error) {
-	return c.InquireMonthlyPriceByRequest(ctx, kiwoomspecs.KiwoomApiDostkChartKa10083Request{
-		StkCd:  symbol,
-		BaseDt: baseDate,
-	})
-}
-
 // InquireTickChartByRequest fetches domestic tick chart via ka10079.
 func (c *Client) InquireTickChartByRequest(
 	ctx context.Context,
@@ -132,39 +99,6 @@ func (c *Client) InquireTickChartByRequest(
 	setDefaultString(&req.TicScope, "1")
 	setDefaultString(&req.UpdStkpcTp, "1")
 
-	respObj, err := c.CallDocumentedEndpoint(ctx, "ka10079", PathChart, &req)
-	if err != nil {
-		return nil, err
-	}
-	out := &kiwoomspecs.KiwoomApiDostkChartKa10079Response{}
-	if err := bindResponseObject(respObj, out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// InquireTickChart fetches domestic tick chart via ka10079.
-func (c *Client) InquireTickChart(
-	ctx context.Context,
-	symbol, baseDate string,
-) (*kiwoomspecs.KiwoomApiDostkChartKa10079Response, error) {
-	symbol = normalizeSymbolCode(symbol)
-	if symbol == "" {
-		return nil, broker.ErrInvalidSymbol
-	}
-	baseDate = strings.TrimSpace(baseDate)
-	if baseDate == "" {
-		baseDate = krtime.Today()
-	}
-	req := struct {
-		kiwoomspecs.KiwoomApiDostkChartKa10079Request
-		BaseDt string `json:"base_dt,omitempty"`
-	}{
-		StkCd:      symbol,
-		TicScope:   "1",
-		UpdStkpcTp: "1",
-		BaseDt:     baseDate,
-	}
 	respObj, err := c.CallDocumentedEndpoint(ctx, "ka10079", PathChart, &req)
 	if err != nil {
 		return nil, err

@@ -4,8 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
-
-	kisspecs "github.com/smallfish06/krsec/pkg/kis/specs"
 )
 
 // DocumentedRequestFields normalizes documented request structs/maps into endpoint fields.
@@ -50,14 +48,4 @@ func DocumentedRequestFields(v any) (map[string]string, error) {
 		fields[k] = strings.TrimSpace(val)
 	}
 	return fields, nil
-}
-
-// NewDocumentedEndpointRequest returns a typed request object for the endpoint path.
-func NewDocumentedEndpointRequest(path string) any {
-	return kisspecs.NewDocumentedEndpointRequest(strings.TrimSpace(path))
-}
-
-// DocumentedEndpointRequestFactoryCount returns the number of typed documented endpoint requests.
-func DocumentedEndpointRequestFactoryCount() int {
-	return kisspecs.DocumentedEndpointRequestFactoryCount()
 }
