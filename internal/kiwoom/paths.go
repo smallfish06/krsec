@@ -14,13 +14,9 @@ const (
 	PathRankingInfo = "/api/dostk/rkinfo"
 	PathSector      = "/api/dostk/sect"
 	PathELW         = "/api/dostk/elw"
-	PathETF         = "/api/dostk/etf"
 	PathTheme       = "/api/dostk/thme"
-	PathSLB         = "/api/dostk/slb"
 	PathShortSell   = "/api/dostk/shsa"
 	PathAccount     = "/api/dostk/acnt"
 	PathChart       = "/api/dostk/chart"
 	PathOrder       = "/api/dostk/ordr"
-	PathCreditOrder = "/api/dostk/crdordr" //nolint:gosec // G101: URL path constant, not a credential
-	PathWebSocket   = "/api/dostk/websocket"
 )

@@ -18,7 +18,7 @@ func TestNewEndpointDispatcher_IncludesRequiredKISRoutes(t *testing.T) {
 	required := []string{
 		kis.PathDomesticStockInquireDailyItemChartPrice,
 		kis.PathDomesticStockTradingInquirePsblRvseCncl,
-		kis.PathDomesticStockDividend,
+		"/uapi/domestic-stock/v1/ksdinfo/dividend",
 		kis.PathDomesticBondInquirePrice,
 		"/uapi/domestic-bond/v1/quotations/inquire-daily-price",
 		"/uapi/domestic-bond/v1/quotations/search-bond-info",

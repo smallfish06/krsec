@@ -65,14 +65,6 @@ func (c *Client) InquirePositionsByRequest(
 	return out, nil
 }
 
-// InquirePositions fetches kt00018.
-func (c *Client) InquirePositions(ctx context.Context, queryType, exchange string) (*kiwoomspecs.KiwoomApiDostkAcntKt00018Response, error) {
-	return c.InquirePositionsByRequest(ctx, kiwoomspecs.KiwoomApiDostkAcntKt00018Request{
-		QryTp:      queryType,
-		DmstStexTp: exchange,
-	})
-}
-
 // InquireUnsettledOrdersByRequest fetches ka10075.
 func (c *Client) InquireUnsettledOrdersByRequest(
 	ctx context.Context,
@@ -107,13 +99,6 @@ func (c *Client) InquireUnsettledOrdersByRequest(
 	return out, nil
 }
 
-// InquireUnsettledOrders fetches ka10075.
-func (c *Client) InquireUnsettledOrders(ctx context.Context, symbol string) (*kiwoomspecs.KiwoomApiDostkAcntKa10075Response, error) {
-	return c.InquireUnsettledOrdersByRequest(ctx, kiwoomspecs.KiwoomApiDostkAcntKa10075Request{
-		StkCd: symbol,
-	})
-}
-
 // InquireOrderExecutionsByRequest fetches ka10076.
 func (c *Client) InquireOrderExecutionsByRequest(
 	ctx context.Context,
@@ -142,13 +127,6 @@ func (c *Client) InquireOrderExecutionsByRequest(
 		return nil, err
 	}
 	return out, nil
-}
-
-// InquireOrderExecutions fetches ka10076.
-func (c *Client) InquireOrderExecutions(ctx context.Context, symbol string) (*kiwoomspecs.KiwoomApiDostkAcntKa10076Response, error) {
-	return c.InquireOrderExecutionsByRequest(ctx, kiwoomspecs.KiwoomApiDostkAcntKa10076Request{
-		StkCd: symbol,
-	})
 }
 
 // InquireOrderExecutionDetail fetches kt00007.
@@ -244,70 +222,4 @@ func (c *Client) InquireOrderableWithdrawable(
 		return nil, err
 	}
 	return out, nil
-}
-
-// InquirePositionsByAsset fetches positions with optional stock/bond filter (e.g. 1=stock, 2=bond).
-func (c *Client) InquirePositionsByAsset(
-	ctx context.Context,
-	queryType, exchange, stockBondType string,
-) (*kiwoomspecs.KiwoomApiDostkAcntKt00018Response, error) {
-	queryType = strings.TrimSpace(queryType)
-	if queryType == "" {
-		queryType = "1"
-	}
-	if queryType != "1" && queryType != "2" {
-		return nil, fmt.Errorf("%w: kt00018 qry_tp must be 1 or 2", broker.ErrInvalidOrderRequest)
-	}
-	exchange = strings.ToUpper(strings.TrimSpace(exchange))
-	if exchange == "" {
-		exchange = "KRX"
-	}
-
-	req := struct {
-		kiwoomspecs.KiwoomApiDostkAcntKt00018Request
-		StkBondTp string `json:"stk_bond_tp,omitempty"`
-	}{
-		QryTp:      queryType,
-		DmstStexTp: exchange,
-		StkBondTp:  strings.TrimSpace(stockBondType),
-	}
-
-	resObj, err := c.CallDocumentedEndpoint(ctx, "kt00018", PathAccount, &req)
-	if err != nil {
-		return nil, err
-	}
-	out := &kiwoomspecs.KiwoomApiDostkAcntKt00018Response{}
-	if err := bindResponseObject(resObj, out); err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// InquireBondPositions is a convenience wrapper for bond holdings.
-func (c *Client) InquireBondPositions(ctx context.Context, exchange string) (*kiwoomspecs.KiwoomApiDostkAcntKt00018Response, error) {
-	return c.InquirePositionsByAsset(ctx, "1", exchange, "2")
-}
-
-// InquireUnsettledOrdersByExchange fetches unsettled orders with explicit exchange scope.
-func (c *Client) InquireUnsettledOrdersByExchange(
-	ctx context.Context,
-	symbol, exchangeType string,
-) (*kiwoomspecs.KiwoomApiDostkAcntKa10075Response, error) {
-	req := kiwoomspecs.KiwoomApiDostkAcntKa10075Request{
-		StexTp: strings.TrimSpace(exchangeType),
-	}
-	req.StkCd = symbol
-	return c.InquireUnsettledOrdersByRequest(ctx, req)
-}
-
-// InquireOrderExecutionsByExchange fetches execution rows with explicit exchange scope.
-func (c *Client) InquireOrderExecutionsByExchange(
-	ctx context.Context,
-	symbol, exchangeType string,
-) (*kiwoomspecs.KiwoomApiDostkAcntKa10076Response, error) {
-	req := kiwoomspecs.KiwoomApiDostkAcntKa10076Request{
-		StexTp: strings.TrimSpace(exchangeType),
-	}
-	req.StkCd = symbol
-	return c.InquireOrderExecutionsByRequest(ctx, req)
 }

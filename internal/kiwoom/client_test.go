@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -301,4 +302,18 @@ func TestCallDocumentedEndpoint_MissingSpec(t *testing.T) {
 	if !strings.Contains(err.Error(), "missing documented endpoint spec") {
 		t.Fatalf("unexpected error: %v", err)
 	}
+}
+
+func asFloat64(v any) float64 {
+	s := asString(v)
+	s = strings.ReplaceAll(s, ",", "")
+	s = strings.TrimPrefix(s, "+")
+	if s == "" {
+		return 0
+	}
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil {
+		return 0
+	}
+	return f
 }
