@@ -21,7 +21,5 @@ the removal of `ka10087` (시간외단일가요청) and `ka10098`
 The [official change table](https://bbn.kiwoom.com/bbs/VBbsNoticeImageView?apndnm=260910084701282YFH7.png)
 explicitly lists both TR deletions. No replacement TR is specified.
 
-These APIs are excluded from the current snapshot and active endpoint factories.
-Their exported Go constants and payload types remain in `retired_endpoints.go`
-with deprecation comments so existing callers still compile. This does not imply
-that the upstream APIs remain available.
+These APIs are excluded from the current snapshot, active endpoint factories,
+and exported Go types.
