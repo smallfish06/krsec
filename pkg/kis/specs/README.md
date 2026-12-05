@@ -26,7 +26,5 @@ no longer lists the domestic-stock finance APIs under
 [official sample repository](https://github.com/koreainvestment/open-trading-api)
 still carries examples for them.
 
-These APIs are excluded from the current snapshot and active endpoint factories.
-Their exported payload types remain in `retired_endpoints.go` with deprecation
-comments so existing callers still compile. This does not imply that the
-upstream APIs remain available.
+These APIs are excluded from the current snapshot, active endpoint factories,
+and exported Go types.
