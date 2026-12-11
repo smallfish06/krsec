@@ -3,7 +3,7 @@ module github.com/smallfish06/krsec
 go 1.27.4
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/getkin/kin-openapi v0.153.0
 	github.com/go-fuego/fuego v0.21.0
 	github.com/go-playground/validator/v10 v10.30.6
