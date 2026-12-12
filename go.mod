@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/coder/websocket v1.8.16
-	github.com/getkin/kin-openapi v0.153.0
+	github.com/getkin/kin-openapi v0.154.0
 	github.com/go-fuego/fuego v0.21.0
 	github.com/go-playground/validator/v10 v10.30.6
 	github.com/jellydator/ttlcache/v3 v3.4.1
