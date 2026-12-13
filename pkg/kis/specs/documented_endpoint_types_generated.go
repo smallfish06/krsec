@@ -277,8 +277,6 @@ type KISDomesticBondV1QuotationsIssueInfoOutputItem struct {
 	EcisOpngDt            string `json:"ecis_opng_dt"`
 	EcisEndDt             string `json:"ecis_end_dt"`
 	BondRvnuMthdCd        string `json:"bond_rvnu_mthd_cd"`
-	OprtStfno             string `json:"oprt_stfno"`
-	OprtStffName          string `json:"oprt_stff_name"`
 	RgbfIntDfrmWday       string `json:"rgbf_int_dfrm_wday"`
 	NxtmIntDfrmWday       string `json:"nxtm_int_dfrm_wday"`
 	KisCrdtGradText       string `json:"kis_crdt_grad_text"`
@@ -309,7 +307,6 @@ type KISDomesticBondV1QuotationsIssueInfoOutputItem struct {
 	CdtlCptlSctyTypeCd    string `json:"cdtl_cptl_scty_type_cd"`
 	ElecSctyYn            string `json:"elec_scty_yn"`
 	Sq1ClopEcisOpngDt     string `json:"sq1_clop_ecis_opng_dt"`
-	FrstErlmStfno         string `json:"frst_erlm_stfno"`
 	FrstErlmDt            string `json:"frst_erlm_dt"`
 	FrstErlmTmd           string `json:"frst_erlm_tmd"`
 	TlgRcvgDtlDtime       string `json:"tlg_rcvg_dtl_dtime"`
@@ -2101,10 +2098,10 @@ type KISDomesticStockV1QuotationsCompProgramTradeDailyRequest struct {
 
 type KISDomesticStockV1QuotationsCompProgramTradeToday struct {
 	DocumentedResponseBase
-	Output1 DocumentedSlice[KISDomesticStockV1QuotationsCompProgramTradeTodayOutput1Item] `json:"output1,omitempty"`
+	Output DocumentedSlice[KISDomesticStockV1QuotationsCompProgramTradeTodayOutputItem] `json:"output,omitempty"`
 }
 
-type KISDomesticStockV1QuotationsCompProgramTradeTodayOutput1Item struct {
+type KISDomesticStockV1QuotationsCompProgramTradeTodayOutputItem struct {
 	BsopHour           string `json:"bsop_hour"`
 	ArbtSmtnSelnTrPbmn string `json:"arbt_smtn_seln_tr_pbmn"`
 	ArbtSmtnShnuTrPbmn string `json:"arbt_smtn_shnu_tr_pbmn"`
@@ -8923,7 +8920,6 @@ type KISOverseasPriceV1QuotationsColableByCompanyOutput1Item struct {
 	MggeMntnRt     string `json:"mgge_mntn_rt"`
 	MggeEnsuRt     string `json:"mgge_ensu_rt"`
 	LoanExecPsblYn string `json:"loan_exec_psbl_yn"`
-	StffName       string `json:"stff_name"`
 	ErlmDt         string `json:"erlm_dt"`
 	TrMketName     string `json:"tr_mket_name"`
 	CrcyCd         string `json:"crcy_cd"`

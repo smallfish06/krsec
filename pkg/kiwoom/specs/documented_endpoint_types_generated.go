@@ -717,6 +717,22 @@ type KiwoomApiDostkMrkcondKa90013Request struct {
 	StkCd    string `json:"stk_cd,omitempty"`
 }
 
+type KiwoomApiDostkNewsKa07020Request struct {
+	Jbbsgb string `json:"jbbsgb,omitempty"`
+	Nwgbcd string `json:"nwgbcd,omitempty"`
+	Schkwd string `json:"schkwd,omitempty"`
+	Ssil   string `json:"ssil,omitempty"`
+	StkCd  string `json:"stk_cd,omitempty"`
+}
+
+type KiwoomApiDostkNewsKa07021Request struct {
+	Dsgb   string `json:"dsgb,omitempty"`
+	Ngbcd  string `json:"ngbcd,omitempty"`
+	Nwck   string `json:"nwck,omitempty"`
+	Nwgbcd string `json:"nwgbcd,omitempty"`
+	Ssil   string `json:"ssil,omitempty"`
+}
+
 type KiwoomApiDostkOrdrKt03311Request struct {
 	DmstStexTp string `json:"dmst_stex_tp,omitempty"`
 	EndDt      string `json:"end_dt,omitempty"`
@@ -784,6 +800,27 @@ type KiwoomApiDostkOrdrKt03318Request struct {
 	DmstStexTp string `json:"dmst_stex_tp,omitempty"`
 	QryTp      string `json:"qry_tp,omitempty"`
 	RsrvOrdTp  string `json:"rsrv_ord_tp,omitempty"`
+}
+
+type KiwoomApiDostkOrdrKt03320Request struct {
+	DmstStexTp    string `json:"dmst_stex_tp,omitempty"`
+	OrdUv         string `json:"ord_uv,omitempty"`
+	OrigRsrvOrdTp string `json:"orig_rsrv_ord_tp,omitempty"`
+	RgstDt        string `json:"rgst_dt,omitempty"`
+	RgstSeq       string `json:"rgst_seq,omitempty"`
+	StkCd         string `json:"stk_cd,omitempty"`
+	TrdeTp        string `json:"trde_tp,omitempty"`
+}
+
+type KiwoomApiDostkOrdrKt03321Request struct {
+	DmstStexTp    string `json:"dmst_stex_tp,omitempty"`
+	EndDt         string `json:"end_dt,omitempty"`
+	OrigRsrvOrdTp string `json:"orig_rsrv_ord_tp,omitempty"`
+	RgstDt        string `json:"rgst_dt,omitempty"`
+	RgstSeq       string `json:"rgst_seq,omitempty"`
+	StkCd         string `json:"stk_cd,omitempty"`
+	StrtDt        string `json:"strt_dt,omitempty"`
+	TrdeTp        string `json:"trde_tp,omitempty"`
 }
 
 type KiwoomApiDostkOrdrKt10000Request struct {
@@ -4308,6 +4345,7 @@ type KiwoomApiDostkEtfKa40004ResponseItem struct {
 	TraceIdex   string `json:"trace_idex,omitempty"`
 	TraceIdexCd string `json:"trace_idex_cd,omitempty"`
 	TraceIdexNm string `json:"trace_idex_nm,omitempty"`
+	TrdePrica   string `json:"trde_prica,omitempty"`
 	TrdeQty     string `json:"trde_qty,omitempty"`
 	Txbs        string `json:"txbs,omitempty"`
 }
@@ -5019,28 +5057,32 @@ type KiwoomApiDostkMrkcondKa10086Response struct {
 }
 
 type KiwoomApiDostkMrkcondKa10086ResponseItem struct {
-	AmtMn       string `json:"amt_mn,omitempty"`
-	ClosePric   string `json:"close_pric,omitempty"`
-	CrdRemnRt   string `json:"crd_remn_rt,omitempty"`
-	CrdRt       string `json:"crd_rt,omitempty"`
-	Date        string `json:"date,omitempty"`
-	FluRt       string `json:"flu_rt,omitempty"`
-	ForNetprps  string `json:"for_netprps,omitempty"`
-	ForPoss     string `json:"for_poss,omitempty"`
-	ForQty      string `json:"for_qty,omitempty"`
-	ForRt       string `json:"for_rt,omitempty"`
-	ForWght     string `json:"for_wght,omitempty"`
-	Frgn        string `json:"frgn,omitempty"`
-	HighPric    string `json:"high_pric,omitempty"`
-	Ind         string `json:"ind,omitempty"`
-	IndNetprps  string `json:"ind_netprps,omitempty"`
-	LowPric     string `json:"low_pric,omitempty"`
-	OpenPric    string `json:"open_pric,omitempty"`
-	Orgn        string `json:"orgn,omitempty"`
-	OrgnNetprps string `json:"orgn_netprps,omitempty"`
-	PredRt      string `json:"pred_rt,omitempty"`
-	Prm         string `json:"prm,omitempty"`
-	TrdeQty     string `json:"trde_qty,omitempty"`
+	AmtMn              string `json:"amt_mn,omitempty"`
+	ClosePric          string `json:"close_pric,omitempty"`
+	CrdRemnRt          string `json:"crd_remn_rt,omitempty"`
+	CrdRt              string `json:"crd_rt,omitempty"`
+	Date               string `json:"date,omitempty"`
+	FluRt              string `json:"flu_rt,omitempty"`
+	ForNetprps         string `json:"for_netprps,omitempty"`
+	ForPoss            string `json:"for_poss,omitempty"`
+	ForQty             string `json:"for_qty,omitempty"`
+	ForRt              string `json:"for_rt,omitempty"`
+	ForWght            string `json:"for_wght,omitempty"`
+	Frgn               string `json:"frgn,omitempty"`
+	HighPric           string `json:"high_pric,omitempty"`
+	Ind                string `json:"ind,omitempty"`
+	IndNetprps         string `json:"ind_netprps,omitempty"`
+	KrxAfterFluRt      string `json:"krx_after_flu_rt,omitempty"`
+	KrxAfterPredPre    string `json:"krx_after_pred_pre,omitempty"`
+	KrxAfterPredPreSig string `json:"krx_after_pred_pre_sig,omitempty"`
+	KrxAfterPric       string `json:"krx_after_pric,omitempty"`
+	LowPric            string `json:"low_pric,omitempty"`
+	OpenPric           string `json:"open_pric,omitempty"`
+	Orgn               string `json:"orgn,omitempty"`
+	OrgnNetprps        string `json:"orgn_netprps,omitempty"`
+	PredRt             string `json:"pred_rt,omitempty"`
+	Prm                string `json:"prm,omitempty"`
+	TrdeQty            string `json:"trde_qty,omitempty"`
 }
 
 type KiwoomApiDostkMrkcondKa50010Response struct {
@@ -5264,6 +5306,39 @@ type KiwoomApiDostkMrkcondKa90013ResponseItem struct {
 	TrdeQty           string `json:"trde_qty,omitempty"`
 }
 
+type KiwoomApiDostkNewsKa07020Response struct {
+	ResultList []KiwoomApiDostkNewsKa07020ResponseItem `json:"result_list,omitempty"`
+}
+
+type KiwoomApiDostkNewsKa07020ResponseItem struct {
+	Ctim    string `json:"ctim,omitempty"`
+	Hnam    string `json:"hnam,omitempty"`
+	Ngbcd   string `json:"ngbcd,omitempty"`
+	Nwadgb  string `json:"nwadgb,omitempty"`
+	Nwck    string `json:"nwck,omitempty"`
+	Nwgbcd  string `json:"nwgbcd,omitempty"`
+	Nwissgb string `json:"nwissgb,omitempty"`
+	Nwissr  string `json:"nwissr,omitempty"`
+	Nwobj   string `json:"nwobj,omitempty"`
+	Ssil    string `json:"ssil,omitempty"`
+	StkCd   string `json:"stk_cd,omitempty"`
+}
+
+type KiwoomApiDostkNewsKa07021Response struct {
+	Ctim    string `json:"ctim,omitempty"`
+	Hnam    string `json:"hnam,omitempty"`
+	Ngbcd   string `json:"ngbcd,omitempty"`
+	Nwadgb  string `json:"nwadgb,omitempty"`
+	Nwbdy   string `json:"nwbdy,omitempty"`
+	Nwck    string `json:"nwck,omitempty"`
+	Nwgbcd  string `json:"nwgbcd,omitempty"`
+	Nwissgb string `json:"nwissgb,omitempty"`
+	Nwissr  string `json:"nwissr,omitempty"`
+	Nwobj   string `json:"nwobj,omitempty"`
+	Ssil    string `json:"ssil,omitempty"`
+	StkCd   string `json:"stk_cd,omitempty"`
+}
+
 type KiwoomApiDostkOrdrKt03311Response struct {
 	RgstDt  string `json:"rgst_dt,omitempty"`
 	RgstSeq string `json:"rgst_seq,omitempty"`
@@ -5351,6 +5426,16 @@ type KiwoomApiDostkOrdrKt03318ResponseItem struct {
 	StrtDt       string `json:"strt_dt,omitempty"`
 	TrdeTp       string `json:"trde_tp,omitempty"`
 	TrdeTpNm     string `json:"trde_tp_nm,omitempty"`
+}
+
+type KiwoomApiDostkOrdrKt03320Response struct {
+	RgstDt  string `json:"rgst_dt,omitempty"`
+	RgstSeq string `json:"rgst_seq,omitempty"`
+}
+
+type KiwoomApiDostkOrdrKt03321Response struct {
+	RgstDt  string `json:"rgst_dt,omitempty"`
+	RgstSeq string `json:"rgst_seq,omitempty"`
 }
 
 type KiwoomApiDostkOrdrKt10000Response struct {
@@ -6900,7 +6985,7 @@ type KiwoomApiDostkThmeKa10107Response struct {
 }
 
 type KiwoomApiDostkThmeKa10107ResponseItem struct {
-	Code string `json:"code,omitempty"`
+	StkCd string `json:"stk_cd,omitempty"`
 }
 
 type KiwoomApiDostkThmeKa90001Response struct {
@@ -7713,6 +7798,7 @@ type KiwoomApiUsChartUsa06012Response struct {
 type KiwoomApiUsChartUsa06012ResponseItem struct {
 	AccTrdePrica string `json:"acc_trde_prica,omitempty"`
 	AccTrdeQty   string `json:"acc_trde_qty,omitempty"`
+	BusDt        string `json:"bus_dt,omitempty"`
 	CurPrc       string `json:"cur_prc,omitempty"`
 	Dt           string `json:"dt,omitempty"`
 	FluRt        string `json:"flu_rt,omitempty"`
@@ -7731,6 +7817,7 @@ type KiwoomApiUsChartUsa06013Response struct {
 type KiwoomApiUsChartUsa06013ResponseItem struct {
 	AccTrdePrica string `json:"acc_trde_prica,omitempty"`
 	AccTrdeQty   string `json:"acc_trde_qty,omitempty"`
+	BusDt        string `json:"bus_dt,omitempty"`
 	CurPrc       string `json:"cur_prc,omitempty"`
 	Dt           string `json:"dt,omitempty"`
 	HighPric     string `json:"high_pric,omitempty"`
@@ -7747,6 +7834,7 @@ type KiwoomApiUsChartUsa06014Response struct {
 type KiwoomApiUsChartUsa06014ResponseItem struct {
 	AccTrdePrica string `json:"acc_trde_prica,omitempty"`
 	AccTrdeQty   string `json:"acc_trde_qty,omitempty"`
+	BusDt        string `json:"bus_dt,omitempty"`
 	CurPrc       string `json:"cur_prc,omitempty"`
 	Dt           string `json:"dt,omitempty"`
 	HighPric     string `json:"high_pric,omitempty"`
@@ -7763,6 +7851,7 @@ type KiwoomApiUsChartUsa06015Response struct {
 type KiwoomApiUsChartUsa06015ResponseItem struct {
 	AccTrdePrica string `json:"acc_trde_prica,omitempty"`
 	AccTrdeQty   string `json:"acc_trde_qty,omitempty"`
+	BusDt        string `json:"bus_dt,omitempty"`
 	CurPrc       string `json:"cur_prc,omitempty"`
 	Dt           string `json:"dt,omitempty"`
 	HighPric     string `json:"high_pric,omitempty"`
@@ -7779,6 +7868,7 @@ type KiwoomApiUsChartUsa06016Response struct {
 type KiwoomApiUsChartUsa06016ResponseItem struct {
 	AccTrdePrica string `json:"acc_trde_prica,omitempty"`
 	AccTrdeQty   string `json:"acc_trde_qty,omitempty"`
+	BusDt        string `json:"bus_dt,omitempty"`
 	CurPrc       string `json:"cur_prc,omitempty"`
 	Dt           string `json:"dt,omitempty"`
 	HighPric     string `json:"high_pric,omitempty"`
@@ -8015,6 +8105,7 @@ type KiwoomApiUsMrkcondUsa20151Response struct {
 
 type KiwoomApiUsMrkcondUsa20151ResponseItem struct {
 	AccTrdeQty string `json:"acc_trde_qty,omitempty"`
+	BusDt      string `json:"bus_dt,omitempty"`
 	CurPrc     string `json:"cur_prc,omitempty"`
 	Dt         string `json:"dt,omitempty"`
 	FluRt      string `json:"flu_rt,omitempty"`
@@ -8032,6 +8123,7 @@ type KiwoomApiUsMrkcondUsa20590ResponseItem struct {
 	BaseLowFluRt  string `json:"base_low_flu_rt,omitempty"`
 	BaseOpenFluRt string `json:"base_open_flu_rt,omitempty"`
 	BasePric      string `json:"base_pric,omitempty"`
+	BusDt         string `json:"bus_dt,omitempty"`
 	CurPrc        string `json:"cur_prc,omitempty"`
 	Dt            string `json:"dt,omitempty"`
 	FluRt         string `json:"flu_rt,omitempty"`
@@ -9743,6 +9835,8 @@ var documentedEndpointRequestFactories = map[string]func() any{
 	"/api/dostk/mrkcond|ka90008":   func() any { return &KiwoomApiDostkMrkcondKa90008Request{} },
 	"/api/dostk/mrkcond|ka90010":   func() any { return &KiwoomApiDostkMrkcondKa90010Request{} },
 	"/api/dostk/mrkcond|ka90013":   func() any { return &KiwoomApiDostkMrkcondKa90013Request{} },
+	"/api/dostk/news|ka07020":      func() any { return &KiwoomApiDostkNewsKa07020Request{} },
+	"/api/dostk/news|ka07021":      func() any { return &KiwoomApiDostkNewsKa07021Request{} },
 	"/api/dostk/ordr|kt03311":      func() any { return &KiwoomApiDostkOrdrKt03311Request{} },
 	"/api/dostk/ordr|kt03312":      func() any { return &KiwoomApiDostkOrdrKt03312Request{} },
 	"/api/dostk/ordr|kt03313":      func() any { return &KiwoomApiDostkOrdrKt03313Request{} },
@@ -9750,6 +9844,8 @@ var documentedEndpointRequestFactories = map[string]func() any{
 	"/api/dostk/ordr|kt03316":      func() any { return &KiwoomApiDostkOrdrKt03316Request{} },
 	"/api/dostk/ordr|kt03317":      func() any { return &KiwoomApiDostkOrdrKt03317Request{} },
 	"/api/dostk/ordr|kt03318":      func() any { return &KiwoomApiDostkOrdrKt03318Request{} },
+	"/api/dostk/ordr|kt03320":      func() any { return &KiwoomApiDostkOrdrKt03320Request{} },
+	"/api/dostk/ordr|kt03321":      func() any { return &KiwoomApiDostkOrdrKt03321Request{} },
 	"/api/dostk/ordr|kt10000":      func() any { return &KiwoomApiDostkOrdrKt10000Request{} },
 	"/api/dostk/ordr|kt10001":      func() any { return &KiwoomApiDostkOrdrKt10001Request{} },
 	"/api/dostk/ordr|kt10002":      func() any { return &KiwoomApiDostkOrdrKt10002Request{} },
@@ -10086,6 +10182,8 @@ var documentedEndpointResponseFactories = map[string]func() any{
 	"/api/dostk/mrkcond|ka90008":   func() any { return &KiwoomApiDostkMrkcondKa90008Response{} },
 	"/api/dostk/mrkcond|ka90010":   func() any { return &KiwoomApiDostkMrkcondKa90010Response{} },
 	"/api/dostk/mrkcond|ka90013":   func() any { return &KiwoomApiDostkMrkcondKa90013Response{} },
+	"/api/dostk/news|ka07020":      func() any { return &KiwoomApiDostkNewsKa07020Response{} },
+	"/api/dostk/news|ka07021":      func() any { return &KiwoomApiDostkNewsKa07021Response{} },
 	"/api/dostk/ordr|kt03311":      func() any { return &KiwoomApiDostkOrdrKt03311Response{} },
 	"/api/dostk/ordr|kt03312":      func() any { return &KiwoomApiDostkOrdrKt03312Response{} },
 	"/api/dostk/ordr|kt03313":      func() any { return &KiwoomApiDostkOrdrKt03313Response{} },
@@ -10093,6 +10191,8 @@ var documentedEndpointResponseFactories = map[string]func() any{
 	"/api/dostk/ordr|kt03316":      func() any { return &KiwoomApiDostkOrdrKt03316Response{} },
 	"/api/dostk/ordr|kt03317":      func() any { return &KiwoomApiDostkOrdrKt03317Response{} },
 	"/api/dostk/ordr|kt03318":      func() any { return &KiwoomApiDostkOrdrKt03318Response{} },
+	"/api/dostk/ordr|kt03320":      func() any { return &KiwoomApiDostkOrdrKt03320Response{} },
+	"/api/dostk/ordr|kt03321":      func() any { return &KiwoomApiDostkOrdrKt03321Response{} },
 	"/api/dostk/ordr|kt10000":      func() any { return &KiwoomApiDostkOrdrKt10000Response{} },
 	"/api/dostk/ordr|kt10001":      func() any { return &KiwoomApiDostkOrdrKt10001Response{} },
 	"/api/dostk/ordr|kt10002":      func() any { return &KiwoomApiDostkOrdrKt10002Response{} },
