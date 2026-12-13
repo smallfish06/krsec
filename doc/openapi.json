@@ -1079,9 +1079,6 @@
 					"frst_erlm_dt": {
 						"type": "string"
 					},
-					"frst_erlm_stfno": {
-						"type": "string"
-					},
 					"frst_erlm_tmd": {
 						"type": "string"
 					},
@@ -1161,12 +1158,6 @@
 						"type": "string"
 					},
 					"opcb_dvsn_cd": {
-						"type": "string"
-					},
-					"oprt_stff_name": {
-						"type": "string"
-					},
-					"oprt_stfno": {
 						"type": "string"
 					},
 					"papr": {
@@ -1279,7 +1270,6 @@
 					"fnp_crdt_grad_text",
 					"fnrr_rank_dvsn_cd",
 					"frst_erlm_dt",
-					"frst_erlm_stfno",
 					"frst_erlm_tmd",
 					"frst_int_dfrm_dt",
 					"grte_dvsn_cd",
@@ -1307,8 +1297,6 @@
 					"nxtm_int_dfrm_dt",
 					"nxtm_int_dfrm_wday",
 					"opcb_dvsn_cd",
-					"oprt_stff_name",
-					"oprt_stfno",
 					"papr",
 					"pbff_pplc_ofrg_mthd_cd",
 					"pclr_cndt_text",
@@ -8203,9 +8191,9 @@
 					"msg_cd": {
 						"type": "string"
 					},
-					"output1": {
+					"output": {
 						"items": {
-							"$ref": "#/components/schemas/KISDomesticStockV1QuotationsCompProgramTradeTodayOutput1Item"
+							"$ref": "#/components/schemas/KISDomesticStockV1QuotationsCompProgramTradeTodayOutputItem"
 						},
 						"type": [
 							"array",
@@ -8218,7 +8206,7 @@
 				},
 				"type": "object"
 			},
-			"KISDomesticStockV1QuotationsCompProgramTradeTodayOutput1Item": {
+			"KISDomesticStockV1QuotationsCompProgramTradeTodayOutputItem": {
 				"properties": {
 					"arbt_smtn_ntby_tr_pbmn": {
 						"type": "string"
@@ -34608,9 +34596,6 @@
 					"pdno": {
 						"type": "string"
 					},
-					"stff_name": {
-						"type": "string"
-					},
 					"tr_mket_name": {
 						"type": "string"
 					}
@@ -34626,7 +34611,6 @@
 					"ovrs_excg_cd",
 					"ovrs_item_name",
 					"pdno",
-					"stff_name",
 					"tr_mket_name"
 				],
 				"type": "object"
@@ -48608,6 +48592,9 @@
 					"trace_idex_nm": {
 						"type": "string"
 					},
+					"trde_prica": {
+						"type": "string"
+					},
 					"trde_qty": {
 						"type": "string"
 					},
@@ -51141,6 +51128,18 @@
 					"ind_netprps": {
 						"type": "string"
 					},
+					"krx_after_flu_rt": {
+						"type": "string"
+					},
+					"krx_after_pred_pre": {
+						"type": "string"
+					},
+					"krx_after_pred_pre_sig": {
+						"type": "string"
+					},
+					"krx_after_pric": {
+						"type": "string"
+					},
 					"low_pric": {
 						"type": "string"
 					},
@@ -51968,6 +51967,143 @@
 				},
 				"type": "object"
 			},
+			"KiwoomApiDostkNewsKa07020Request": {
+				"description": "KiwoomApiDostkNewsKa07020Request schema",
+				"properties": {
+					"jbbsgb": {
+						"type": "string"
+					},
+					"nwgbcd": {
+						"type": "string"
+					},
+					"schkwd": {
+						"type": "string"
+					},
+					"ssil": {
+						"type": "string"
+					},
+					"stk_cd": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkNewsKa07020Response": {
+				"description": "KiwoomApiDostkNewsKa07020Response schema",
+				"properties": {
+					"result_list": {
+						"items": {
+							"$ref": "#/components/schemas/KiwoomApiDostkNewsKa07020ResponseItem"
+						},
+						"type": [
+							"array",
+							"null"
+						]
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkNewsKa07020ResponseItem": {
+				"properties": {
+					"ctim": {
+						"type": "string"
+					},
+					"hnam": {
+						"type": "string"
+					},
+					"ngbcd": {
+						"type": "string"
+					},
+					"nwadgb": {
+						"type": "string"
+					},
+					"nwck": {
+						"type": "string"
+					},
+					"nwgbcd": {
+						"type": "string"
+					},
+					"nwissgb": {
+						"type": "string"
+					},
+					"nwissr": {
+						"type": "string"
+					},
+					"nwobj": {
+						"type": "string"
+					},
+					"ssil": {
+						"type": "string"
+					},
+					"stk_cd": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkNewsKa07021Request": {
+				"description": "KiwoomApiDostkNewsKa07021Request schema",
+				"properties": {
+					"dsgb": {
+						"type": "string"
+					},
+					"ngbcd": {
+						"type": "string"
+					},
+					"nwck": {
+						"type": "string"
+					},
+					"nwgbcd": {
+						"type": "string"
+					},
+					"ssil": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkNewsKa07021Response": {
+				"description": "KiwoomApiDostkNewsKa07021Response schema",
+				"properties": {
+					"ctim": {
+						"type": "string"
+					},
+					"hnam": {
+						"type": "string"
+					},
+					"ngbcd": {
+						"type": "string"
+					},
+					"nwadgb": {
+						"type": "string"
+					},
+					"nwbdy": {
+						"type": "string"
+					},
+					"nwck": {
+						"type": "string"
+					},
+					"nwgbcd": {
+						"type": "string"
+					},
+					"nwissgb": {
+						"type": "string"
+					},
+					"nwissr": {
+						"type": "string"
+					},
+					"nwobj": {
+						"type": "string"
+					},
+					"ssil": {
+						"type": "string"
+					},
+					"stk_cd": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
 			"KiwoomApiDostkOrdrKt03311Request": {
 				"description": "KiwoomApiDostkOrdrKt03311Request schema",
 				"properties": {
@@ -52396,6 +52532,87 @@
 						"type": "string"
 					},
 					"trde_tp_nm": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkOrdrKt03320Request": {
+				"description": "KiwoomApiDostkOrdrKt03320Request schema",
+				"properties": {
+					"dmst_stex_tp": {
+						"type": "string"
+					},
+					"ord_uv": {
+						"type": "string"
+					},
+					"orig_rsrv_ord_tp": {
+						"type": "string"
+					},
+					"rgst_dt": {
+						"type": "string"
+					},
+					"rgst_seq": {
+						"type": "string"
+					},
+					"stk_cd": {
+						"type": "string"
+					},
+					"trde_tp": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkOrdrKt03320Response": {
+				"description": "KiwoomApiDostkOrdrKt03320Response schema",
+				"properties": {
+					"rgst_dt": {
+						"type": "string"
+					},
+					"rgst_seq": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkOrdrKt03321Request": {
+				"description": "KiwoomApiDostkOrdrKt03321Request schema",
+				"properties": {
+					"dmst_stex_tp": {
+						"type": "string"
+					},
+					"end_dt": {
+						"type": "string"
+					},
+					"orig_rsrv_ord_tp": {
+						"type": "string"
+					},
+					"rgst_dt": {
+						"type": "string"
+					},
+					"rgst_seq": {
+						"type": "string"
+					},
+					"stk_cd": {
+						"type": "string"
+					},
+					"strt_dt": {
+						"type": "string"
+					},
+					"trde_tp": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
+			"KiwoomApiDostkOrdrKt03321Response": {
+				"description": "KiwoomApiDostkOrdrKt03321Response schema",
+				"properties": {
+					"rgst_dt": {
+						"type": "string"
+					},
+					"rgst_seq": {
 						"type": "string"
 					}
 				},
@@ -58573,7 +58790,7 @@
 			},
 			"KiwoomApiDostkThmeKa10107ResponseItem": {
 				"properties": {
-					"code": {
+					"stk_cd": {
 						"type": "string"
 					}
 				},
@@ -61472,6 +61689,9 @@
 					"acc_trde_qty": {
 						"type": "string"
 					},
+					"bus_dt": {
+						"type": "string"
+					},
 					"cur_prc": {
 						"type": "string"
 					},
@@ -61546,6 +61766,9 @@
 					"acc_trde_qty": {
 						"type": "string"
 					},
+					"bus_dt": {
+						"type": "string"
+					},
 					"cur_prc": {
 						"type": "string"
 					},
@@ -61612,6 +61835,9 @@
 						"type": "string"
 					},
 					"acc_trde_qty": {
+						"type": "string"
+					},
+					"bus_dt": {
 						"type": "string"
 					},
 					"cur_prc": {
@@ -61682,6 +61908,9 @@
 					"acc_trde_qty": {
 						"type": "string"
 					},
+					"bus_dt": {
+						"type": "string"
+					},
 					"cur_prc": {
 						"type": "string"
 					},
@@ -61748,6 +61977,9 @@
 						"type": "string"
 					},
 					"acc_trde_qty": {
+						"type": "string"
+					},
+					"bus_dt": {
 						"type": "string"
 					},
 					"cur_prc": {
@@ -62533,6 +62765,9 @@
 					"acc_trde_qty": {
 						"type": "string"
 					},
+					"bus_dt": {
+						"type": "string"
+					},
 					"cur_prc": {
 						"type": "string"
 					},
@@ -62596,6 +62831,9 @@
 						"type": "string"
 					},
 					"base_pric": {
+						"type": "string"
+					},
+					"bus_dt": {
 						"type": "string"
 					},
 					"cur_prc": {
@@ -103359,6 +103597,198 @@
 				]
 			}
 		},
+		"/kiwoom/dostk/news/ka07020": {
+			"post": {
+				"description": "#### Controller: \n\n`github.com/smallfish06/krsec/internal/server.(*Server).handleKiwoomProxyStatic.func1`\n\n#### Middlewares:\n\n- `github.com/go-fuego/fuego.defaultLogger.middleware`\n\n---\n\nStatic documented Kiwoom proxy route for POST /api/dostk/news (api_id=ka07020).",
+				"operationId": "POST_/kiwoom/dostk/news/ka07020",
+				"parameters": [
+					{
+						"description": "Optional account selector when multiple Kiwoom accounts exist.",
+						"in": "query",
+						"name": "account_id",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Use Y with next-key to request the next page. Response headers expose both values.",
+						"in": "header",
+						"name": "cont-yn",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Continuation key from the preceding response; send together with cont-yn=Y.",
+						"in": "header",
+						"name": "next-key",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "header",
+						"name": "Accept",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/KiwoomApiDostkNewsKa07020Request"
+							}
+						}
+					},
+					"description": "Request body for *specs.KiwoomApiDostkNewsKa07020Request",
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/KiwoomApiDostkNewsKa07020Response"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Bad Request _(validation or deserialization error)_"
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Internal Server Error _(panics)_"
+					}
+				},
+				"summary": "Call Kiwoom static endpoint /kiwoom/dostk/news/ka07020",
+				"tags": [
+					"Kiwoom"
+				]
+			}
+		},
+		"/kiwoom/dostk/news/ka07021": {
+			"post": {
+				"description": "#### Controller: \n\n`github.com/smallfish06/krsec/internal/server.(*Server).handleKiwoomProxyStatic.func1`\n\n#### Middlewares:\n\n- `github.com/go-fuego/fuego.defaultLogger.middleware`\n\n---\n\nStatic documented Kiwoom proxy route for POST /api/dostk/news (api_id=ka07021).",
+				"operationId": "POST_/kiwoom/dostk/news/ka07021",
+				"parameters": [
+					{
+						"description": "Optional account selector when multiple Kiwoom accounts exist.",
+						"in": "query",
+						"name": "account_id",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Use Y with next-key to request the next page. Response headers expose both values.",
+						"in": "header",
+						"name": "cont-yn",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Continuation key from the preceding response; send together with cont-yn=Y.",
+						"in": "header",
+						"name": "next-key",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "header",
+						"name": "Accept",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/KiwoomApiDostkNewsKa07021Request"
+							}
+						}
+					},
+					"description": "Request body for *specs.KiwoomApiDostkNewsKa07021Request",
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/KiwoomApiDostkNewsKa07021Response"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Bad Request _(validation or deserialization error)_"
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Internal Server Error _(panics)_"
+					}
+				},
+				"summary": "Call Kiwoom static endpoint /kiwoom/dostk/news/ka07021",
+				"tags": [
+					"Kiwoom"
+				]
+			}
+		},
 		"/kiwoom/dostk/ordr/kt03311": {
 			"post": {
 				"description": "#### Controller: \n\n`github.com/smallfish06/krsec/internal/server.(*Server).handleKiwoomProxyStatic.func1`\n\n#### Middlewares:\n\n- `github.com/go-fuego/fuego.defaultLogger.middleware`\n\n---\n\nStatic documented Kiwoom proxy route for POST /api/dostk/ordr (api_id=kt03311).",
@@ -104026,6 +104456,198 @@
 					}
 				},
 				"summary": "Call Kiwoom static endpoint /kiwoom/dostk/ordr/kt03318",
+				"tags": [
+					"Kiwoom"
+				]
+			}
+		},
+		"/kiwoom/dostk/ordr/kt03320": {
+			"post": {
+				"description": "#### Controller: \n\n`github.com/smallfish06/krsec/internal/server.(*Server).handleKiwoomProxyStatic.func1`\n\n#### Middlewares:\n\n- `github.com/go-fuego/fuego.defaultLogger.middleware`\n\n---\n\nStatic documented Kiwoom proxy route for POST /api/dostk/ordr (api_id=kt03320).",
+				"operationId": "POST_/kiwoom/dostk/ordr/kt03320",
+				"parameters": [
+					{
+						"description": "Optional account selector when multiple Kiwoom accounts exist.",
+						"in": "query",
+						"name": "account_id",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Use Y with next-key to request the next page. Response headers expose both values.",
+						"in": "header",
+						"name": "cont-yn",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Continuation key from the preceding response; send together with cont-yn=Y.",
+						"in": "header",
+						"name": "next-key",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "header",
+						"name": "Accept",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/KiwoomApiDostkOrdrKt03320Request"
+							}
+						}
+					},
+					"description": "Request body for *specs.KiwoomApiDostkOrdrKt03320Request",
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/KiwoomApiDostkOrdrKt03320Response"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Bad Request _(validation or deserialization error)_"
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Internal Server Error _(panics)_"
+					}
+				},
+				"summary": "Call Kiwoom static endpoint /kiwoom/dostk/ordr/kt03320",
+				"tags": [
+					"Kiwoom"
+				]
+			}
+		},
+		"/kiwoom/dostk/ordr/kt03321": {
+			"post": {
+				"description": "#### Controller: \n\n`github.com/smallfish06/krsec/internal/server.(*Server).handleKiwoomProxyStatic.func1`\n\n#### Middlewares:\n\n- `github.com/go-fuego/fuego.defaultLogger.middleware`\n\n---\n\nStatic documented Kiwoom proxy route for POST /api/dostk/ordr (api_id=kt03321).",
+				"operationId": "POST_/kiwoom/dostk/ordr/kt03321",
+				"parameters": [
+					{
+						"description": "Optional account selector when multiple Kiwoom accounts exist.",
+						"in": "query",
+						"name": "account_id",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Use Y with next-key to request the next page. Response headers expose both values.",
+						"in": "header",
+						"name": "cont-yn",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"description": "Continuation key from the preceding response; send together with cont-yn=Y.",
+						"in": "header",
+						"name": "next-key",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "header",
+						"name": "Accept",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/KiwoomApiDostkOrdrKt03321Request"
+							}
+						}
+					},
+					"description": "Request body for *specs.KiwoomApiDostkOrdrKt03321Request",
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/KiwoomApiDostkOrdrKt03321Response"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Bad Request _(validation or deserialization error)_"
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							},
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/HTTPError"
+								}
+							}
+						},
+						"description": "Internal Server Error _(panics)_"
+					}
+				},
+				"summary": "Call Kiwoom static endpoint /kiwoom/dostk/ordr/kt03321",
 				"tags": [
 					"Kiwoom"
 				]

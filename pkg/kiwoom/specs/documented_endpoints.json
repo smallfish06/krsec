@@ -7866,6 +7866,10 @@
           "type": "String"
         },
         {
+          "code": "- trde_prica",
+          "type": "String"
+        },
+        {
           "code": "- trde_qty",
           "type": "String"
         },
@@ -10885,6 +10889,22 @@
           "type": "String"
         },
         {
+          "code": "- krx_after_flu_rt",
+          "type": "String"
+        },
+        {
+          "code": "- krx_after_pred_pre",
+          "type": "String"
+        },
+        {
+          "code": "- krx_after_pred_pre_sig",
+          "type": "String"
+        },
+        {
+          "code": "- krx_after_pric",
+          "type": "String"
+        },
+        {
           "code": "- low_pric",
           "type": "String"
         },
@@ -11842,6 +11862,170 @@
       ]
     },
     {
+      "path": "/api/dostk/news",
+      "api_id": "ka07020",
+      "method": "POST",
+      "request_fields": [
+        {
+          "code": "jbbsgb",
+          "type": "String"
+        },
+        {
+          "code": "nwgbcd",
+          "type": "String"
+        },
+        {
+          "code": "schkwd",
+          "type": "String"
+        },
+        {
+          "code": "ssil",
+          "type": "String"
+        },
+        {
+          "code": "stk_cd",
+          "type": "String"
+        }
+      ],
+      "response_fields": [
+        {
+          "code": "- ctim",
+          "type": "String"
+        },
+        {
+          "code": "- hnam",
+          "type": "String"
+        },
+        {
+          "code": "- ngbcd",
+          "type": "String"
+        },
+        {
+          "code": "- nwadgb",
+          "type": "String"
+        },
+        {
+          "code": "- nwck",
+          "type": "String"
+        },
+        {
+          "code": "- nwgbcd",
+          "type": "String"
+        },
+        {
+          "code": "- nwissgb",
+          "type": "String"
+        },
+        {
+          "code": "- nwissr",
+          "type": "String"
+        },
+        {
+          "code": "- nwobj",
+          "type": "String"
+        },
+        {
+          "code": "- ssil",
+          "type": "String"
+        },
+        {
+          "code": "- stk_cd",
+          "type": "String"
+        },
+        {
+          "code": "result_list",
+          "type": "LIST"
+        }
+      ]
+    },
+    {
+      "path": "/api/dostk/news",
+      "api_id": "ka07021",
+      "method": "POST",
+      "required_fields": [
+        "ngbcd",
+        "nwck",
+        "nwgbcd",
+        "ssil"
+      ],
+      "request_fields": [
+        {
+          "code": "dsgb",
+          "type": "String"
+        },
+        {
+          "code": "ngbcd",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "nwck",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "nwgbcd",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "ssil",
+          "type": "String",
+          "required": true
+        }
+      ],
+      "response_fields": [
+        {
+          "code": "ctim",
+          "type": "String"
+        },
+        {
+          "code": "hnam",
+          "type": "String"
+        },
+        {
+          "code": "ngbcd",
+          "type": "String"
+        },
+        {
+          "code": "nwadgb",
+          "type": "String"
+        },
+        {
+          "code": "nwbdy",
+          "type": "String"
+        },
+        {
+          "code": "nwck",
+          "type": "String"
+        },
+        {
+          "code": "nwgbcd",
+          "type": "String"
+        },
+        {
+          "code": "nwissgb",
+          "type": "String"
+        },
+        {
+          "code": "nwissr",
+          "type": "String"
+        },
+        {
+          "code": "nwobj",
+          "type": "String"
+        },
+        {
+          "code": "ssil",
+          "type": "String"
+        },
+        {
+          "code": "stk_cd",
+          "type": "String"
+        }
+      ]
+    },
+    {
       "path": "/api/dostk/ordr",
       "api_id": "kt03311",
       "method": "POST",
@@ -12421,6 +12605,134 @@
         {
           "code": "result_list",
           "type": "LIST"
+        }
+      ]
+    },
+    {
+      "path": "/api/dostk/ordr",
+      "api_id": "kt03320",
+      "method": "POST",
+      "required_fields": [
+        "dmst_stex_tp",
+        "ord_uv",
+        "orig_rsrv_ord_tp",
+        "rgst_dt",
+        "rgst_seq",
+        "stk_cd",
+        "trde_tp"
+      ],
+      "request_fields": [
+        {
+          "code": "dmst_stex_tp",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "ord_uv",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "orig_rsrv_ord_tp",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "rgst_dt",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "rgst_seq",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "stk_cd",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "trde_tp",
+          "type": "String",
+          "required": true
+        }
+      ],
+      "response_fields": [
+        {
+          "code": "rgst_dt",
+          "type": "String"
+        },
+        {
+          "code": "rgst_seq",
+          "type": "String"
+        }
+      ]
+    },
+    {
+      "path": "/api/dostk/ordr",
+      "api_id": "kt03321",
+      "method": "POST",
+      "required_fields": [
+        "dmst_stex_tp",
+        "end_dt",
+        "orig_rsrv_ord_tp",
+        "rgst_dt",
+        "rgst_seq",
+        "stk_cd",
+        "strt_dt",
+        "trde_tp"
+      ],
+      "request_fields": [
+        {
+          "code": "dmst_stex_tp",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "end_dt",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "orig_rsrv_ord_tp",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "rgst_dt",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "rgst_seq",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "stk_cd",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "strt_dt",
+          "type": "String",
+          "required": true
+        },
+        {
+          "code": "trde_tp",
+          "type": "String",
+          "required": true
+        }
+      ],
+      "response_fields": [
+        {
+          "code": "rgst_dt",
+          "type": "String"
+        },
+        {
+          "code": "rgst_seq",
+          "type": "String"
         }
       ]
     },
@@ -19828,7 +20140,7 @@
       ],
       "response_fields": [
         {
-          "code": "- code",
+          "code": "- stk_cd",
           "type": "String"
         },
         {
@@ -23123,6 +23435,10 @@
           "type": "String"
         },
         {
+          "code": "- bus_dt",
+          "type": "String"
+        },
+        {
           "code": "- cur_prc",
           "type": "String"
         },
@@ -23204,6 +23520,10 @@
           "type": "String"
         },
         {
+          "code": "- bus_dt",
+          "type": "String"
+        },
+        {
           "code": "- cur_prc",
           "type": "String"
         },
@@ -23274,6 +23594,10 @@
         },
         {
           "code": "- acc_trde_qty",
+          "type": "String"
+        },
+        {
+          "code": "- bus_dt",
           "type": "String"
         },
         {
@@ -23350,6 +23674,10 @@
           "type": "String"
         },
         {
+          "code": "- bus_dt",
+          "type": "String"
+        },
+        {
           "code": "- cur_prc",
           "type": "String"
         },
@@ -23420,6 +23748,10 @@
         },
         {
           "code": "- acc_trde_qty",
+          "type": "String"
+        },
+        {
+          "code": "- bus_dt",
           "type": "String"
         },
         {
@@ -24405,6 +24737,10 @@
           "type": "String"
         },
         {
+          "code": "- bus_dt",
+          "type": "String"
+        },
+        {
           "code": "- cur_prc",
           "type": "String"
         },
@@ -24467,6 +24803,10 @@
         },
         {
           "code": "- base_pric",
+          "type": "String"
+        },
+        {
+          "code": "- bus_dt",
           "type": "String"
         },
         {

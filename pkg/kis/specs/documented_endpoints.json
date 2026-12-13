@@ -1227,184 +1227,169 @@
           "order": "004.050"
         },
         {
-          "code": "oprt_stfno",
+          "code": "rgbf_int_dfrm_wday",
           "type": "A0001",
           "order": "004.051"
         },
         {
-          "code": "oprt_stff_name",
+          "code": "nxtm_int_dfrm_wday",
           "type": "A0001",
           "order": "004.052"
         },
         {
-          "code": "rgbf_int_dfrm_wday",
+          "code": "kis_crdt_grad_text",
           "type": "A0001",
           "order": "004.053"
         },
         {
-          "code": "nxtm_int_dfrm_wday",
+          "code": "kbp_crdt_grad_text",
           "type": "A0001",
           "order": "004.054"
         },
         {
-          "code": "kis_crdt_grad_text",
+          "code": "nice_crdt_grad_text",
           "type": "A0001",
           "order": "004.055"
         },
         {
-          "code": "kbp_crdt_grad_text",
+          "code": "fnp_crdt_grad_text",
           "type": "A0001",
           "order": "004.056"
         },
         {
-          "code": "nice_crdt_grad_text",
+          "code": "dpsi_psbl_yn",
           "type": "A0001",
           "order": "004.057"
         },
         {
-          "code": "fnp_crdt_grad_text",
+          "code": "pnia_int_calc_unpr",
           "type": "A0001",
           "order": "004.058"
         },
         {
-          "code": "dpsi_psbl_yn",
+          "code": "prcm_idx_bond_yn",
           "type": "A0001",
           "order": "004.059"
         },
         {
-          "code": "pnia_int_calc_unpr",
+          "code": "expd_exts_srdp_rcnt",
           "type": "A0001",
           "order": "004.060"
         },
         {
-          "code": "prcm_idx_bond_yn",
+          "code": "expd_exts_srdp_rt",
           "type": "A0001",
           "order": "004.061"
         },
         {
-          "code": "expd_exts_srdp_rcnt",
+          "code": "loan_psbl_yn",
           "type": "A0001",
           "order": "004.062"
         },
         {
-          "code": "expd_exts_srdp_rt",
+          "code": "grte_dvsn_cd",
           "type": "A0001",
           "order": "004.063"
         },
         {
-          "code": "loan_psbl_yn",
+          "code": "fnrr_rank_dvsn_cd",
           "type": "A0001",
           "order": "004.064"
         },
         {
-          "code": "grte_dvsn_cd",
+          "code": "krx_lstg_abol_dvsn_cd",
           "type": "A0001",
           "order": "004.065"
         },
         {
-          "code": "fnrr_rank_dvsn_cd",
+          "code": "asst_rqdi_dvsn_cd",
           "type": "A0001",
           "order": "004.066"
         },
         {
-          "code": "krx_lstg_abol_dvsn_cd",
+          "code": "opcb_dvsn_cd",
           "type": "A0001",
           "order": "004.067"
         },
         {
-          "code": "asst_rqdi_dvsn_cd",
+          "code": "crfd_item_yn",
           "type": "A0001",
           "order": "004.068"
         },
         {
-          "code": "opcb_dvsn_cd",
+          "code": "crfd_item_rstc_cclc_dt",
           "type": "A0001",
           "order": "004.069"
         },
         {
-          "code": "crfd_item_yn",
+          "code": "bond_nmpr_unit_pric",
           "type": "A0001",
           "order": "004.070"
         },
         {
-          "code": "crfd_item_rstc_cclc_dt",
+          "code": "ivst_heed_bond_dvsn_name",
           "type": "A0001",
           "order": "004.071"
         },
         {
-          "code": "bond_nmpr_unit_pric",
+          "code": "add_erng_rt",
           "type": "A0001",
           "order": "004.072"
         },
         {
-          "code": "ivst_heed_bond_dvsn_name",
+          "code": "add_erng_rt_aply_dt",
           "type": "A0001",
           "order": "004.073"
         },
         {
-          "code": "add_erng_rt",
+          "code": "bond_tr_stop_dvsn_cd",
           "type": "A0001",
           "order": "004.074"
         },
         {
-          "code": "add_erng_rt_aply_dt",
+          "code": "ivst_heed_bond_dvsn_cd",
           "type": "A0001",
           "order": "004.075"
         },
         {
-          "code": "bond_tr_stop_dvsn_cd",
+          "code": "pclr_cndt_text",
           "type": "A0001",
           "order": "004.076"
         },
         {
-          "code": "ivst_heed_bond_dvsn_cd",
+          "code": "hbbd_yn",
           "type": "A0001",
           "order": "004.077"
         },
         {
-          "code": "pclr_cndt_text",
+          "code": "cdtl_cptl_scty_type_cd",
           "type": "A0001",
           "order": "004.078"
         },
         {
-          "code": "hbbd_yn",
+          "code": "elec_scty_yn",
           "type": "A0001",
           "order": "004.079"
         },
         {
-          "code": "cdtl_cptl_scty_type_cd",
+          "code": "sq1_clop_ecis_opng_dt",
           "type": "A0001",
           "order": "004.080"
         },
         {
-          "code": "elec_scty_yn",
+          "code": "frst_erlm_dt",
           "type": "A0001",
           "order": "004.081"
         },
         {
-          "code": "sq1_clop_ecis_opng_dt",
+          "code": "frst_erlm_tmd",
           "type": "A0001",
           "order": "004.082"
         },
         {
-          "code": "frst_erlm_stfno",
-          "type": "A0001",
-          "order": "004.083"
-        },
-        {
-          "code": "frst_erlm_dt",
-          "type": "A0001",
-          "order": "004.084"
-        },
-        {
-          "code": "frst_erlm_tmd",
-          "type": "A0001",
-          "order": "004.085"
-        },
-        {
           "code": "tlg_rcvg_dtl_dtime",
           "type": "A0001",
-          "order": "004.086"
+          "order": "004.083"
         }
       ]
     },
@@ -9710,7 +9695,7 @@
           "order": "003"
         },
         {
-          "code": "output1",
+          "code": "output",
           "type": "A0005",
           "order": "004"
         },
@@ -40286,34 +40271,29 @@
           "order": "004.006"
         },
         {
-          "code": "stff_name",
+          "code": "erlm_dt",
           "type": "A0001",
           "order": "004.007"
         },
         {
-          "code": "erlm_dt",
+          "code": "tr_mket_name",
           "type": "A0001",
           "order": "004.008"
         },
         {
-          "code": "tr_mket_name",
+          "code": "crcy_cd",
           "type": "A0001",
           "order": "004.009"
         },
         {
-          "code": "crcy_cd",
+          "code": "natn_kor_name",
           "type": "A0001",
           "order": "004.010"
         },
         {
-          "code": "natn_kor_name",
-          "type": "A0001",
-          "order": "004.011"
-        },
-        {
           "code": "ovrs_excg_cd",
           "type": "A0001",
-          "order": "004.012"
+          "order": "004.011"
         },
         {
           "code": "output2",
