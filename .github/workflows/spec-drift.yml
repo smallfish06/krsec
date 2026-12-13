@@ -2,8 +2,8 @@ name: Spec Drift Check
 
 on:
   schedule:
-    # Daily at 09:15 KST (00:15 UTC)
-    - cron: "15 0 * * *"
+    # Weekly on Monday at 09:15 KST (00:15 UTC)
+    - cron: "15 0 * * 1"
   workflow_dispatch:
 
 permissions:
