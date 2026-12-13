@@ -30,6 +30,8 @@ jobs:
 
       - name: Refresh documented specs
         id: refresh
+        env:
+          KIS_SPEC_PROXY_URLS: ${{ secrets.KIS_SPEC_PROXY_URLS }}
         run: |
           set -euo pipefail
 
@@ -43,12 +45,98 @@ jobs:
             echo '| --- | --- |'
           } >> "$GITHUB_STEP_SUMMARY"
 
+          # Optional comma-separated proxy URLs for KIS (KIS portal geo-blocks non-KR runners).
+          # Mask every token in GitHub Actions logs and redact them from artifacts because
+          # uploaded artifact files are not automatically masked.
+          kis_proxies=()
+          redact_tokens=()
+          if [[ -n "${KIS_SPEC_PROXY_URLS:-}" ]]; then
+            IFS=',' read -r -a raw_proxies <<< "$KIS_SPEC_PROXY_URLS"
+            for raw in "${raw_proxies[@]}"; do
+              p="${raw#"${raw%%[![:space:]]*}"}"
+              p="${p%"${p##*[![:space:]]}"}"
+              [[ -z "$p" ]] && continue
+              kis_proxies+=("$p")
+              echo "::add-mask::${p}"
+              redact_tokens+=("$p")
+
+              no_scheme="${p#*://}"
+              authority="${no_scheme%%/*}"
+              if [[ -n "$authority" ]]; then
+                echo "::add-mask::${authority}"
+                redact_tokens+=("$authority")
+              fi
+              if [[ "$authority" == *"@"* ]]; then
+                creds="${authority%@*}"
+                if [[ -n "$creds" ]]; then
+                  echo "::add-mask::${creds}"
+                  redact_tokens+=("$creds")
+                fi
+              fi
+              hostport="${authority##*@}"
+              if [[ -n "$hostport" ]]; then
+                echo "::add-mask::${hostport}"
+                redact_tokens+=("$hostport")
+              fi
+              host="${hostport%%:*}"
+              if [[ -n "$host" ]]; then
+                echo "::add-mask::${host}"
+                redact_tokens+=("$host")
+              fi
+            done
+          fi
+
+          redact_log() {
+            local file="$1"
+            [[ "${#redact_tokens[@]}" -eq 0 || ! -f "$file" ]] && return 0
+            REDACT_TOKENS="$(printf '%s\n' "${redact_tokens[@]}")" python3 - "$file" <<'PY'
+          import os
+          import sys
+
+          path = sys.argv[1]
+          tokens = sorted(
+              {t for t in os.environ.get("REDACT_TOKENS", "").splitlines() if t},
+              key=len,
+              reverse=True,
+          )
+          with open(path, "r", encoding="utf-8", errors="replace") as f:
+              text = f.read()
+          for tok in tokens:
+              text = text.replace(tok, "[REDACTED_PROXY]")
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(text)
+          PY
+          }
+
+          NO_PROXY_SAFE="localhost,127.0.0.1,proxy.golang.org,sum.golang.org,storage.googleapis.com,github.com"
+
           for broker in kis kiwoom ls toss; do
             echo "::group::Refresh ${broker} specs"
             status=0
-            timeout --kill-after=15s 5m make "${broker}-spec-refresh" \
-              > "artifacts/${broker}-refresh.log" 2>&1 || status=$?
-            cat "artifacts/${broker}-refresh.log"
+            log_file="artifacts/${broker}-refresh.log"
+            if [[ "$broker" == "kis" && "${#kis_proxies[@]}" -gt 0 ]]; then
+              : > "$log_file"
+              status=1
+              idx=0
+              for proxy in "${kis_proxies[@]}"; do
+                idx=$((idx + 1))
+                echo "Trying KIS spec refresh via configured proxy #${idx}/${#kis_proxies[@]}..." >> "$log_file"
+                attempt_status=0
+                HTTPS_PROXY="$proxy" HTTP_PROXY="$proxy" NO_PROXY="$NO_PROXY_SAFE" \
+                  timeout --kill-after=15s 5m make "${broker}-spec-refresh" \
+                  >> "$log_file" 2>&1 || attempt_status=$?
+                if [[ "$attempt_status" -eq 0 ]]; then
+                  status=0
+                  break
+                fi
+                status="$attempt_status"
+              done
+              redact_log "$log_file"
+            else
+              timeout --kill-after=15s 5m make "${broker}-spec-refresh" \
+                > "$log_file" 2>&1 || status=$?
+            fi
+            cat "$log_file"
             echo '::endgroup::'
             printf '%s\t%s\n' "$broker" "$status" >> artifacts/refresh-status.tsv
 
