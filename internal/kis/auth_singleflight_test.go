@@ -72,10 +72,8 @@ func TestAuthenticate_ConcurrentCallersShareSingleTokenCall(t *testing.T) {
 	errs := make([]error, callers)
 	tokens := make([]string, callers)
 	for i := range callers {
-		wg.Add(1)
-		go func(i int) {
-			defer wg.Done()
-			tok, err := c.Authenticate(context.Background(), broker.Credentials{
+		wg.Go(func() {
+			tok, err := c.Authenticate(t.Context(), broker.Credentials{
 				AppKey:    "herd-app-key",
 				AppSecret: "app-secret",
 			})
@@ -83,7 +81,7 @@ func TestAuthenticate_ConcurrentCallersShareSingleTokenCall(t *testing.T) {
 			if tok != nil {
 				tokens[i] = tok.AccessToken
 			}
-		}(i)
+		})
 	}
 	wg.Wait()
 

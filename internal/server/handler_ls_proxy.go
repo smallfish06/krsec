@@ -64,8 +64,8 @@ func (s *Server) handleLSProxy(c fuego.ContextWithBody[lsProxyRequest]) (Respons
 		return respond(c, http.StatusBadRequest, Response{OK: false, Error: "selected account does not support LS endpoint dispatch"})
 	}
 
-	request := mergeInterfaceMaps(
-		mergeInterfaceMaps(req.Query, req.Params),
+	request := mergeMaps(
+		mergeMaps(req.Query, req.Params),
 		req.Body,
 	)
 	var result any

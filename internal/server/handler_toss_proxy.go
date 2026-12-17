@@ -76,7 +76,7 @@ func (s *Server) handleTossProxy(c fuego.ContextWithBody[tossProxyRequest]) (Res
 		return respond(c, http.StatusBadRequest, Response{OK: false, Error: "selected account does not support Toss endpoint dispatch"})
 	}
 
-	query := mergeInterfaceMaps(req.Query, req.Params)
+	query := mergeMaps(req.Query, req.Params)
 	result, err := impl.CallEndpoint(c.Context(), method, rawPath, query, req.Body)
 	if err != nil {
 		return respond(c, statusFromBrokerError(err, http.StatusInternalServerError), Response{

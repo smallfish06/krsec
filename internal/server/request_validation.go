@@ -87,8 +87,8 @@ func proxyRequestValidationError(err error, messages map[string]string) error {
 		return errors.New("invalid request body")
 	}
 
-	var validationErrs validator.ValidationErrors
-	if !errors.As(err, &validationErrs) {
+	validationErrs, ok := errors.AsType[validator.ValidationErrors](err)
+	if !ok {
 		return errors.New("invalid request body")
 	}
 

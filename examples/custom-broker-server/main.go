@@ -217,8 +217,7 @@ func (b *demoBroker) GetOrder(_ context.Context, orderID string) (*broker.OrderR
 	if !ok {
 		return nil, broker.ErrOrderNotFound
 	}
-	result := ord.result
-	return &result, nil
+	return new(ord.result), nil
 }
 
 // Optional capability for GET /accounts/{account_id}/orders/{order_id}/fills

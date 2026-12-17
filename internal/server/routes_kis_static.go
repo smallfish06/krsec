@@ -2,8 +2,9 @@ package server
 
 import (
 	"fmt"
+	"maps"
 	"net/http"
-	"sort"
+	"slices"
 	"strings"
 
 	"github.com/go-fuego/fuego"
@@ -13,11 +14,7 @@ import (
 )
 
 func (s *Server) registerKISStaticProxyRoutes() {
-	uapiPaths := make([]string, 0, len(kisspecs.DocumentedKISEndpointSpecs))
-	for p := range kisspecs.DocumentedKISEndpointSpecs {
-		uapiPaths = append(uapiPaths, p)
-	}
-	sort.Strings(uapiPaths)
+	uapiPaths := slices.Sorted(maps.Keys(kisspecs.DocumentedKISEndpointSpecs))
 
 	for _, uapiPath := range uapiPaths {
 		spec := kisspecs.DocumentedKISEndpointSpecs[uapiPath]

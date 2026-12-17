@@ -2,8 +2,9 @@ package server
 
 import (
 	"fmt"
+	"maps"
 	"net/http"
-	"sort"
+	"slices"
 	"strings"
 
 	"github.com/go-fuego/fuego"
@@ -13,11 +14,7 @@ import (
 )
 
 func (s *Server) registerKiwoomStaticProxyRoutes() {
-	keys := make([]string, 0, len(kiwoomspecs.DocumentedKiwoomEndpointSpecs))
-	for key := range kiwoomspecs.DocumentedKiwoomEndpointSpecs {
-		keys = append(keys, key)
-	}
-	sort.Strings(keys)
+	keys := slices.Sorted(maps.Keys(kiwoomspecs.DocumentedKiwoomEndpointSpecs))
 
 	for _, key := range keys {
 		spec := kiwoomspecs.DocumentedKiwoomEndpointSpecs[key]
