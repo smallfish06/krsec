@@ -90,10 +90,7 @@ func parseOHLCVOpts(c queryReader) (broker.OHLCVOpts, error) {
 		if err != nil || limit <= 0 {
 			return broker.OHLCVOpts{}, fmt.Errorf("invalid limit: %s", raw)
 		}
-		if limit > 2000 {
-			limit = 2000
-		}
-		opts.Limit = limit
+		opts.Limit = min(limit, 2000)
 	}
 
 	if raw := strings.TrimSpace(c.QueryParam("from")); raw != "" {

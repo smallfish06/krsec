@@ -13,8 +13,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/samber/lo"
-
 	"github.com/smallfish06/krsec/internal/kis"
 	"github.com/smallfish06/krsec/internal/krtime"
 	"github.com/smallfish06/krsec/internal/ordercheck"
@@ -1726,11 +1724,10 @@ func parseYN(v string) bool {
 }
 
 func firstNonEmpty(v ...string) string {
-	first, ok := lo.Find(v, func(s string) bool {
-		return strings.TrimSpace(s) != ""
-	})
-	if ok {
-		return first
+	for _, s := range v {
+		if strings.TrimSpace(s) != "" {
+			return s
+		}
 	}
 	return ""
 }

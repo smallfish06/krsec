@@ -12,8 +12,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/samber/lo"
-
 	"github.com/smallfish06/krsec/internal/kiwoom"
 	"github.com/smallfish06/krsec/internal/krtime"
 	"github.com/smallfish06/krsec/internal/ordercheck"
@@ -892,11 +890,10 @@ func marketFromCode(code, name string) string {
 }
 
 func firstNonEmpty(values ...string) string {
-	first, ok := lo.Find(values, func(v string) bool {
-		return strings.TrimSpace(v) != ""
-	})
-	if ok {
-		return strings.TrimSpace(first)
+	for _, v := range values {
+		if trimmed := strings.TrimSpace(v); trimmed != "" {
+			return trimmed
+		}
 	}
 	return ""
 }

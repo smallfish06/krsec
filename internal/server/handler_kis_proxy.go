@@ -48,7 +48,7 @@ func (r *kisProxyRequest) UnmarshalJSON(data []byte) error {
 	delete(flat, "query")
 	delete(flat, "body")
 
-	decoded.Params = mergeInterfaceMaps(flat, decoded.Params)
+	decoded.Params = mergeMaps(flat, decoded.Params)
 
 	*r = kisProxyRequest(decoded)
 	return nil
@@ -103,8 +103,8 @@ func (s *Server) handleKISProxyPath(c fuego.ContextWithBody[kisProxyRequest], ra
 		return respond(c, http.StatusBadRequest, Response{OK: false, Error: "selected account does not support KIS endpoint dispatch"})
 	}
 
-	request := mergeStringMaps(
-		mergeStringMaps(toStringMap(req.Query), toStringMap(req.Params)),
+	request := mergeMaps(
+		mergeMaps(toStringMap(req.Query), toStringMap(req.Params)),
 		toStringMap(req.Body),
 	)
 
@@ -268,25 +268,13 @@ func toStringMap(src map[string]any) map[string]string {
 	return out
 }
 
-func mergeStringMaps(base map[string]string, override map[string]string) map[string]string {
+func mergeMaps[M ~map[K]V, K comparable, V any](base, override M) M {
 	if len(base) == 0 && len(override) == 0 {
 		return nil
 	}
 	out := maps.Clone(base)
 	if out == nil {
-		out = make(map[string]string, len(override))
-	}
-	maps.Copy(out, override)
-	return out
-}
-
-func mergeInterfaceMaps(base map[string]any, override map[string]any) map[string]any {
-	if len(base) == 0 && len(override) == 0 {
-		return nil
-	}
-	out := maps.Clone(base)
-	if out == nil {
-		out = make(map[string]any, len(override))
+		out = make(M, len(override))
 	}
 	maps.Copy(out, override)
 	return out

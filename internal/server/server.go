@@ -71,6 +71,14 @@ func newBaseServerWithOptions(cfg *config.Config, opts ServerOptions) *Server {
 
 	serverOpts := []fuego.ServerOption{
 		fuego.WithAddr(net.JoinHostPort(host, fmt.Sprint(port))),
+		// Align WriteTimeout above kisProxyFlightTimeout (30s) so slow broker
+		// proxy calls return an application timeout rather than dropping TCP.
+		fuego.WithTimeouts(fuego.ServerTimeouts{
+			Read:       15 * time.Second,
+			ReadHeader: 5 * time.Second,
+			Write:      35 * time.Second,
+			Idle:       60 * time.Second,
+		}),
 		fuego.WithEngineOptions(
 			fuego.WithOpenAPIConfig(fuego.OpenAPIConfig{
 				PrettyFormatJSON: true,

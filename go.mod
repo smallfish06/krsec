@@ -8,7 +8,6 @@ require (
 	github.com/go-fuego/fuego v0.21.0
 	github.com/go-playground/validator/v10 v10.30.6
 	github.com/jellydator/ttlcache/v3 v3.4.1
-	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/sync v0.25.0
 	golang.org/x/text v0.45.0

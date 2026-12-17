@@ -74,8 +74,8 @@ func (s *Server) handleKiwoomProxy(c fuego.ContextWithBody[kiwoomProxyRequest]) 
 		return respond(c, http.StatusBadRequest, Response{OK: false, Error: "selected account does not support Kiwoom endpoint dispatch"})
 	}
 
-	request := mergeInterfaceMaps(
-		mergeInterfaceMaps(req.Query, req.Params),
+	request := mergeMaps(
+		mergeMaps(req.Query, req.Params),
 		req.Body,
 	)
 	continuation, err := kiwoomRequestContinuation(c.Header("cont-yn"), c.Header("next-key"), req.Continuation)

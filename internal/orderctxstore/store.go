@@ -5,7 +5,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
 	"time"
 
 	"github.com/smallfish06/krsec/internal/fsutil"
@@ -82,17 +82,16 @@ func Compact[T any](orders map[string]T, limit int, updatedAt func(T) time.Time)
 		}
 		rows = append(rows, row{orderID: orderID, updatedAt: ts})
 	}
-	sort.Slice(rows, func(i, j int) bool {
-		return rows[i].updatedAt.After(rows[j].updatedAt)
+	slices.SortFunc(rows, func(a, b row) int {
+		return b.updatedAt.Compare(a.updatedAt)
 	})
 
 	keep := make(map[string]struct{}, limit)
-	for i := 0; i < limit && i < len(rows); i++ {
-		keep[rows[i].orderID] = struct{}{}
+	for _, r := range rows[:min(limit, len(rows))] {
+		keep[r.orderID] = struct{}{}
 	}
-	for orderID := range orders {
-		if _, ok := keep[orderID]; !ok {
-			delete(orders, orderID)
-		}
-	}
+	maps.DeleteFunc(orders, func(orderID string, _ T) bool {
+		_, ok := keep[orderID]
+		return !ok
+	})
 }
